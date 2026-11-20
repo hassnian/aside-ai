@@ -1,0 +1,34 @@
+-- Initial schema for a new database. Apply once with pnpm --filter server db:init.
+BEGIN;
+
+CREATE TYPE document_annotation_type AS ENUM ('question', 'explanation', 'correction', 'drawing');
+
+CREATE TABLE users (
+  id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  name text NOT NULL,
+  email text NOT NULL UNIQUE
+);
+
+CREATE TABLE documents (
+  id uuid DEFAULT gen_random_uuid() PRIMARY KEY,
+  name text NOT NULL,
+  purpose text NOT NULL,
+  user_id integer NOT NULL REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE document_nodes (
+  id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  content text NOT NULL,
+  document_id uuid NOT NULL REFERENCES documents(id) ON DELETE CASCADE,
+  version integer NOT NULL DEFAULT 1
+);
+
+CREATE TABLE document_annotations (
+  id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  content text NOT NULL,
+  type document_annotation_type NOT NULL,
+  node_id integer NOT NULL REFERENCES document_nodes(id) ON DELETE CASCADE,
+  node_version integer NOT NULL
+);
+
+COMMIT;
