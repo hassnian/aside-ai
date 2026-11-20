@@ -23,6 +23,17 @@ CREATE TABLE document_nodes (
   version integer NOT NULL DEFAULT 1
 );
 
+CREATE TYPE document_node_job_status AS ENUM ('pending', 'running', 'done', 'failed', 'superseded');
+
+CREATE TABLE document_node_jobs (
+  id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  status document_node_job_status NOT NULL DEFAULT 'pending',
+  created_at timestamptz NOT NULL DEFAULT now(),
+  node_version integer NOT NULL,
+  node_id integer NOT NULL REFERENCES document_nodes(id) ON DELETE CASCADE,
+  UNIQUE(node_id, node_version)
+);
+
 CREATE TABLE document_annotations (
   id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   content text NOT NULL,

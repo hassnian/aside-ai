@@ -7,15 +7,20 @@ const router = Router()
 router.post('/', async (req: Request, res: Response) => {
 
   try {
-    const docuemntService = new DocumentService(db)
-
-    const docuemnt = await docuemntService.insert({
+    const data = {
       name: 'hello world',
       purpose: 'asd',
       user_id: 1
-    })
+    } as const
 
-    console.log(docuemnt)
+    const docuemntService = new DocumentService(db)
+
+    const docuemnt = await docuemntService.insert(data)
+
+    return res.json({
+      data,
+      updated: Boolean(docuemnt.rowCount)
+    })
   } catch {
     console.log('failed')
   }
