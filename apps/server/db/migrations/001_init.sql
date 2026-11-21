@@ -1,6 +1,4 @@
--- Initial schema for a new database. Apply once with pnpm --filter server db:init.
-BEGIN;
-
+-- Initial schema. The migration runner wraps each file in a transaction.
 CREATE TYPE document_annotation_type AS ENUM ('question', 'explanation', 'correction', 'drawing');
 
 CREATE TABLE users (
@@ -41,5 +39,3 @@ CREATE TABLE document_annotations (
   node_id integer NOT NULL REFERENCES document_nodes(id) ON DELETE CASCADE,
   node_version integer NOT NULL
 );
-
-COMMIT;
