@@ -9,9 +9,10 @@ CREATE TABLE users (
 
 CREATE TABLE documents (
   id uuid DEFAULT gen_random_uuid() PRIMARY KEY,
-  name text NOT NULL,
-  purpose text NOT NULL,
-  user_id integer NOT NULL REFERENCES users(id) ON DELETE CASCADE
+  name text,
+  purpose text,
+  user_id integer NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_at timestamptz NOT NULL DEFAULT now()
 );
 
 CREATE TABLE document_nodes (
