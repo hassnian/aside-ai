@@ -1,6 +1,7 @@
 import { Router, type Request, type Response } from "express"
 import { db } from "../db/index.js"
 import DocumentService from "../services/documentService.js"
+import { DocumentRepository } from "../repositories/documentRepository.js"
 
 const router = Router()
 
@@ -10,9 +11,11 @@ router.post('/', async (req: Request, res: Response) => {
       user_id: 1
     } as const
 
-    const docuemntService = new DocumentService(db)
+    const docuemntRepository = new DocumentRepository(db)
 
-    const docuemnt = await docuemntService.insert(data)
+    const docuemntService = new DocumentService(docuemntRepository)
+
+    const docuemnt = await docuemntService.create(data)
 
     console.log(docuemnt)
 

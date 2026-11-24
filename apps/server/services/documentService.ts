@@ -1,20 +1,16 @@
-import { Pool } from "pg";
 import { Document } from "../types/models.js";
+import { DocumentRepository } from "../repositories/documentRepository.js";
 
 export default class DocumentService {
 
-  constructor(private  db: Pool) {}
+  constructor(private documentRepository: DocumentRepository) {}
 
-  async insert({ name, purpose, user_id }: Omit<Document, 'id'>) {
+  async create(params: Pick<Document, 'user_id'>) {
     try {
-      const response =  await this.db.query(`INSERT INTO documents (name, purpose, user_id) VALUES  ($1, $2, $3) RETURNING name, purpose, user_id, id`, [
-          name,
-          purpose,
-          user_id
-      ])
+      const document = await this.documentRepository.insert(params)
 
       return {
-        id: response.rows[0].id
+        id: document.id
       }
     } catch (error) {
       throw error
