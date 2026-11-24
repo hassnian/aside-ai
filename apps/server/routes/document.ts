@@ -5,11 +5,8 @@ import DocumentService from "../services/documentService.js"
 const router = Router()
 
 router.post('/', async (req: Request, res: Response) => {
-
   try {
     const data = {
-      name: 'hello world',
-      purpose: 'asd',
       user_id: 1
     } as const
 
@@ -17,15 +14,17 @@ router.post('/', async (req: Request, res: Response) => {
 
     const docuemnt = await docuemntService.insert(data)
 
-    return res.json({
-      data,
-      updated: Boolean(docuemnt.rowCount)
-    })
-  } catch {
-    console.log('failed')
-  }
+    console.log(docuemnt)
 
-  res.json({ hello: 'world' })
+    return res.status(201).json({
+      data: {
+        id: docuemnt.id
+      },
+    })
+  } catch (error) {
+    console.log(error)
+    return res.status(400).json({ message: 'Somehting went wrong' })
+  }
 })
 
 export default router
