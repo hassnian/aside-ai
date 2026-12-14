@@ -1,4 +1,4 @@
-export type Document = {
+export type Note = {
 	id: string
 	name?: string
 	purpose?: string

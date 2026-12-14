@@ -5,14 +5,14 @@ import express, {
 } from "express"
 import { AppError } from "./errors/AppError.js"
 import { ValidationError } from "./errors/ValidationError.js"
-import documents from "./routes/document.js"
+import notes from "./routes/note.js"
 
 const app = express()
 const port = 4000
 
 app.use(express.json())
 
-app.use("/api/documents", documents)
+app.use("/api/notes", notes)
 
 app.use((error: unknown, _req: Request, res: Response, _next: NextFunction) => {
 	if (error instanceof ValidationError) {
