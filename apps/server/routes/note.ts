@@ -27,6 +27,28 @@ router.post("/", async (_req: Request, res: Response) => {
 	})
 })
 
+const uuid = z.uuid()
+
+router.get("/:id", async (req: Request, res: Response) => {
+	const { data: noteId, success: isValidUUID } = z.safeParse(
+		z.uuid(),
+		req.params.id,
+	)
+
+	if (!isValidUUID) {
+		throw new BadRequestError("Invalid note id")
+	}
+
+	const noteRepository = new NoteRepository(db)
+	const noteService = new NoteService(noteRepository)
+
+	const note = await noteService.get(noteId)
+
+	return res.status(200).json({
+		data: note,
+	})
+})
+
 router.put("/:id", async (req: Request, res: Response) => {
 	const { data, error, success } = updateNoteSchema.safeParse(req.body)
 

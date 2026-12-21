@@ -17,5 +17,10 @@ export class NoteRepository extends BaseRepository {
 			"UPDATE notes SET name = $1, purpose = $2 WHERE id = $3 RETURNING name, purpose, user_id, id",
 			[name, purpose, id],
 		)
-	}
+  }
+
+  get(id: string) {
+    return this.queryOne('SELECT id, name, purpose, user_id FROM notes WHERE id = $1', [id])
+  }
+
 }

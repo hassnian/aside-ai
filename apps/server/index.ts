@@ -3,6 +3,7 @@ import express, {
 	type Request,
 	type Response,
 } from "express"
+import cors from "cors"
 import { AppError } from "./errors/AppError.js"
 import { ValidationError } from "./errors/ValidationError.js"
 import notes from "./routes/note.js"
@@ -11,6 +12,9 @@ const app = express()
 const port = 4000
 
 app.use(express.json())
+app.use(cors({
+  origin: 'http://localhost:3000'
+}))
 
 app.use("/api/notes", notes)
 

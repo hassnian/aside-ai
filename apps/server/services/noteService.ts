@@ -25,6 +25,10 @@ export default class NoteService {
 
 			throw error
 		}
+  }
+
+ 	async get(id: string) {
+		return this.noteRepository.get(id)
 	}
 
 	async update(id: string, data: UpdateNote) {
