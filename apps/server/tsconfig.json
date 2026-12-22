@@ -10,7 +10,10 @@
 		"forceConsistentCasingInFileNames": true,
 		"skipLibCheck": true,
 		"sourceMap": true,
-		"types": ["node"]
+		"types": ["node"],
+		"paths": {
+			"@/*": ["./*"]
+		}
 	},
 	"include": ["**/*.ts"],
 	"exclude": ["node_modules", "dist"]
