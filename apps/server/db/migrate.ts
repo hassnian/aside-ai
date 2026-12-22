@@ -1,5 +1,5 @@
 import { readdir, readFile } from "node:fs/promises"
-import { db } from "./index.js"
+import { db } from "@/db/index.js"
 
 const migrationsDir = new URL("./migrations/", import.meta.url)
 

@@ -1,13 +1,15 @@
-import { DbForeignKeyViolationError } from "../errors/DbForeignKeyViolationError.js"
-import { NotFoundError } from "../errors/NotFoundError.js"
-import type { NoteRepository } from "../repositories/noteRepository.js"
-import type { UpdateNote } from "../schemas/note.js"
-import type { Note } from "../types/models.js"
+import { DbForeignKeyViolationError } from "@/errors/DbForeignKeyViolationError.js"
+import { NotFoundError } from "@/errors/NotFoundError.js"
+import { NoteNodeRepository } from "@/repositories/noteNodeRepository.js"
+import type { NoteRepository } from "@/repositories/noteRepository.js"
+import type { UpdateNote } from "@/schemas/note.js"
+import type { InsertNote } from "@/types/models.js"
+import { NoteWithNodes } from "@some-agent/shared"
 
 export default class NoteService {
-	constructor(private noteRepository: NoteRepository) {}
+	constructor(private noteRepository: NoteRepository, private noteNodeRepository: NoteNodeRepository) {}
 
-	async create(params: Pick<Note, "user_id">) {
+	async create(params: InsertNote) {
 		try {
 			const note = await this.noteRepository.insert(params)
 
@@ -27,11 +29,19 @@ export default class NoteService {
 		}
   }
 
- 	async get(id: string) {
-		return this.noteRepository.get(id)
+  async get(id: string): Promise<NoteWithNodes> {
+    const [note, nodes] = await Promise.all([
+      this.noteRepository.get(id),
+      this.noteNodeRepository.getMany(id)
+    ])
+
+    return {
+      ...note,
+      nodes
+		}
 	}
 
 	async update(id: string, data: UpdateNote) {
 		return this.noteRepository.update(id, data)
-	}
+  }
 }

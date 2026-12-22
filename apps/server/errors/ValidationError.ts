@@ -1,4 +1,4 @@
-import { BadRequestError } from "./BadRequestError.js"
+import { BadRequestError } from "@/errors/BadRequestError.js"
 
 export class ValidationError extends BadRequestError {
 	constructor(

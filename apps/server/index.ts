@@ -4,9 +4,9 @@ import express, {
 	type Response,
 } from "express"
 import cors from "cors"
-import { AppError } from "./errors/AppError.js"
-import { ValidationError } from "./errors/ValidationError.js"
-import notes from "./routes/note.js"
+import { AppError } from "@/errors/AppError.js"
+import { ValidationError } from "@/errors/ValidationError.js"
+import notes from "@/routes/note.js"
 
 const app = express()
 const port = 4000
