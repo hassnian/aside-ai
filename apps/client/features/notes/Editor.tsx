@@ -1,13 +1,13 @@
 "use client";
 
 import "./editor.scss";
+import type { Note, NoteNode } from "@some-agent/shared";
 
-import { EditorContent, useEditor } from "@tiptap/react";
+import { Content, EditorContent, useEditor } from "@tiptap/react";
 import UniqueID from "@tiptap/extension-unique-id";
 import { Placeholder } from "@tiptap/extensions";
 import Document from "@tiptap/extension-document";
 import StarterKit from "@tiptap/starter-kit";
-import React from "react";
 
 const CustomDocument = Document.extend({
   content: "heading block+",
@@ -35,7 +35,31 @@ const extensions = [
   }),
 ];
 
-export default function Editor({ content = "" }: { content: string }) {
+export default function Editor({
+  name,
+  nodes,
+  onUpdate
+}: {
+  name: Note["name"];
+  nodes: NoteNode[];
+}) {
+  const content: Content = {
+    type: "doc",
+    content: [
+      {
+        type: "heading",
+        attrs: { level: 1 },
+        content: name ? ([{ type: 'text', text: name }]) : undefined
+      },
+
+      ...nodes.map((node) => ({
+        type: "paragraph",
+        attrs: { id: node.id },
+        content: node.content ? ([{ type: 'text', text: node.content }]) : undefined
+      })),
+    ],
+  };
+
   const editor = useEditor({
     immediatelyRender: false,
     extensions,
