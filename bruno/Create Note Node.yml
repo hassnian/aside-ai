@@ -1,0 +1,23 @@
+info:
+  name: Create Note Node
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/notes/{{noteId}}/note"
+  body:
+    type: json
+    data: |-
+      {
+        "id": "{{nodeId}}",
+        "content": "Hello from Bruno"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

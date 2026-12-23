@@ -1,0 +1,11 @@
+name: Local
+variables:
+  - name: baseUrl
+    value: http://localhost:4000
+    description: ""
+  - name: noteId
+    value: 0c2edd08-bc14-4f5f-88ab-000bbb8216d4
+    description: ""
+  - name: nodeId
+    value: bbed2582-0498-449e-8b2f-de4f41ce8720
+    description: ""

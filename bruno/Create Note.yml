@@ -1,0 +1,28 @@
+info:
+  name: Create Note
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/notes"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.getStatus() === 201) {
+          const noteId = res.getBody()?.data?.id;
+          if (typeof noteId !== "string" || noteId.length === 0) {
+            throw new Error("Create Note response is missing data.id; noteId was not updated");
+          }
+          bru.setEnvVar("noteId", noteId);
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
