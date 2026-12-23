@@ -1,4 +1,4 @@
-import type { GetNoteResponse } from "@some-agent/shared";
+import { getNote } from "./api";
 import NoteWorkspace from "./NoteWorkspace";
 
 type NoteViewProps = {
@@ -8,10 +8,7 @@ type NoteViewProps = {
 export default async function NoteView({ params }: NoteViewProps) {
   const { id } = await params;
 
-  const response = await fetch("http://localhost:4000/api/notes/" + id);
-  if (!response.ok) throw new Error("Not Found");
-
-  const { data: note }: GetNoteResponse = await response.json();
+  const note = await getNote(id);
 
   return <NoteWorkspace note={note} />;
 }

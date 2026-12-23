@@ -3,7 +3,7 @@
 import "./editor.scss";
 import type { Note, NoteNode } from "@some-agent/shared";
 
-import { Content, EditorContent, useEditor } from "@tiptap/react";
+import { Content, EditorContent, JSONContent, NodeType, useEditor } from "@tiptap/react";
 import UniqueID from "@tiptap/extension-unique-id";
 import { Placeholder } from "@tiptap/extensions";
 import Document from "@tiptap/extension-document";
@@ -35,6 +35,8 @@ const extensions = [
   }),
 ];
 
+export type OnEditorUpdate = (nodes: NodeType[]) => void
+
 export default function Editor({
   name,
   nodes,
@@ -42,6 +44,7 @@ export default function Editor({
 }: {
   name: Note["name"];
   nodes: NoteNode[];
+  onUpdate: OnEditorUpdate
 }) {
   const content: Content = {
     type: "doc",
@@ -65,7 +68,7 @@ export default function Editor({
     extensions,
     content,
     onUpdate: ({ editor }) => {
-      console.log(editor.getJSON());
+      onUpdate(editor.getJSON().content)
     },
   });
 

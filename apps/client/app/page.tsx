@@ -2,6 +2,7 @@
 
 import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
+import { createNote as createNoteRequest } from "@/features/notes/api";
 
 export default function Home() {
   const router = useRouter()
@@ -9,7 +10,7 @@ export default function Home() {
 
   const createNote = useMutation({
     mutationFn: async () => {
-      const { data: response } = await (await fetch('http://localhost:4000/api/notes', { method: 'POST' })).json()
+      const response = await createNoteRequest()
 
       router.push('/notes/' + response.id)
     },
