@@ -4,8 +4,8 @@ import { db } from "@/db/index.js"
 import { BadRequestError } from "@/errors/BadRequestError.js"
 import { ValidationError } from "@/errors/ValidationError.js"
 import { NoteRepository } from "@/repositories/noteRepository.js"
-import { createNoteNodeSchema, updateNoteSchema } from "@/schemas/note.js"
 import NoteService from "@/services/noteService.js"
+import { createNoteNodeSchema, updateNoteSchema } from "@some-agent/shared";
 import type { CreateNoteNodeResponse, GetNoteResponse, UpdateNoteResponse } from "@some-agent/shared";
 import { NoteNodeRepository } from "@/repositories/noteNodeRepository.js"
 

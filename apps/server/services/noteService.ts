@@ -1,11 +1,9 @@
-import { AppError } from "@/errors/AppError.js"
 import { DbForeignKeyViolationError } from "@/errors/DbForeignKeyViolationError.js"
 import { NotFoundError } from "@/errors/NotFoundError.js"
 import { NoteNodeRepository } from "@/repositories/noteNodeRepository.js"
 import type { NoteRepository } from "@/repositories/noteRepository.js"
-import type { UpdateNote } from "@/schemas/note.js"
-import type { InsertNote, InsertNoteNode, NoteNodeRow } from "@/types/models.js"
-import { NoteWithNodes } from "@some-agent/shared"
+import type { InsertNote, NoteNodeRow } from "@/types/models.js"
+import type { CreateNoteNode, NoteWithNodes, UpdateNote } from "@some-agent/shared"
 
 export default class NoteService {
 	constructor(private noteRepository: NoteRepository, private noteNodeRepository: NoteNodeRepository) {}
@@ -48,7 +46,7 @@ export default class NoteService {
 
 	async createNode(
 		noteId: string,
-		{ userId, ...data  }: Pick<InsertNoteNode, "id" | "content"> & { userId: number },
+		{ userId, ...data  }: CreateNoteNode & { userId: number },
 	): Promise<NoteNodeRow> {
     const allowed = await this.noteRepository.existForUser(noteId, userId)
 

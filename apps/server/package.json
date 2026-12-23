@@ -17,6 +17,7 @@
 	"license": "ISC",
 	"type": "module",
 	"dependencies": {
+		"@some-agent/shared": "workspace:*",
 		"cors": "^2.8.6",
 		"dotenv": "^18.0.10",
 		"express": "^5.3.0",
@@ -25,7 +26,6 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.9",
-		"@some-agent/shared": "workspace:*",
 		"@types/cors": "^2.8.19",
 		"@types/express": "^5.0.6",
 		"@types/node": "^26.6.6",
