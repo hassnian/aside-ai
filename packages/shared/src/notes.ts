@@ -21,3 +21,4 @@ export type NoteWithNodes = Note & {
 export type CreateNoteResponse = ApiResponse<Pick<Note, "id">>;
 export type GetNoteResponse = ApiResponse<NoteWithNodes>;
 export type UpdateNoteResponse = ApiResponse<Note>;
+export type CreateNoteNodeResponse = ApiResponse<NoteNode>;

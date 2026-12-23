@@ -22,4 +22,9 @@ export class NoteRepository extends BaseRepository {
     return this.queryOne<NoteRow>('SELECT id, name, purpose, user_id FROM notes WHERE id = $1', [id])
   }
 
+  async existForUser(noteId: string, userId: number) {
+    const { exists } = await this.queryOne<{ exists: boolean }>('SELECT EXISTS (SELECT 1 FROM notes WHERE id = $1 AND user_id = $2) as exists', [noteId, userId])
+    return exists
+  }
+
 }

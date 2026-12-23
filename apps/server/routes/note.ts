@@ -4,21 +4,19 @@ import { db } from "@/db/index.js"
 import { BadRequestError } from "@/errors/BadRequestError.js"
 import { ValidationError } from "@/errors/ValidationError.js"
 import { NoteRepository } from "@/repositories/noteRepository.js"
-import { updateNoteSchema } from "@/schemas/note.js"
+import { createNoteNodeSchema, updateNoteSchema } from "@/schemas/note.js"
 import NoteService from "@/services/noteService.js"
-import type { GetNoteResponse, UpdateNoteResponse } from "@some-agent/shared";
+import type { CreateNoteNodeResponse, GetNoteResponse, UpdateNoteResponse } from "@some-agent/shared";
 import { NoteNodeRepository } from "@/repositories/noteNodeRepository.js"
 
 const router = Router()
 
-router.post("/", async (_req: Request, res: Response) => {
-	const data = {
-		user_id: 3,
-	} as const
+const user_id = 3
 
+router.post("/", async (_req: Request, res: Response) => {
 	const noteService = new NoteService(new NoteRepository(db), new NoteNodeRepository(db))
 
-	const note = await noteService.create(data)
+	const note = await noteService.create({ user_id })
 
 	return res.status(201).json({
 		data: {
@@ -71,6 +69,31 @@ router.put("/:id", async (req: Request, res: Response) => {
   const response: UpdateNoteResponse = {
 		data: updated,
 	}
+
+	return res.status(201).json(response)
+})
+
+// NODES
+
+router.post("/:id/note", async (req: Request, res: Response) => {
+	const { data: noteId, success: isValidUUID } = z.safeParse(
+		z.uuid(),
+		req.params.id,
+	)
+
+	if (!isValidUUID) {
+		throw new BadRequestError("Invalid note id")
+	}
+
+	const { data, error, success } = createNoteNodeSchema.safeParse(req.body)
+
+	if (!success) {
+		throw new ValidationError(z.flattenError(error).fieldErrors)
+	}
+
+	const noteService = new NoteService(new NoteRepository(db), new NoteNodeRepository(db))
+	const node = await noteService.createNode(noteId, { ...data, userId: user_id })
+	const response: CreateNoteNodeResponse = { data: node }
 
 	return res.status(201).json(response)
 })
